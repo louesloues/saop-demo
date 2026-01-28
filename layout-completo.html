@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAOP Pro - Sistema Completo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #0891b2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-brand-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .sidebar-brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .sidebar-brand-text p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            padding: 0 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f8fafc;
+            color: var(--dark);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.1) 0%, transparent 100%);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            width: 20px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            width: calc(100% - 260px);
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .header-title p {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .btn-icon:hover {
+            background: #f8fafc;
+            border-color: var(--primary);
+        }
+
+        .btn-icon .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 18px;
+            height: 18px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.625rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-menu:hover {
+            background: #f8fafc;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary) 0%, #06b6d4 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .user-info {
+            text-align: left;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--dark);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* CONTENT AREA */
+        .content-area {
+            padding: 2rem;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.orange { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .stat-icon.green { background: linear-gradient(135deg, var(--success), #059669); }
+        .stat-icon.blue { background: linear-gradient(135deg, var(--secondary), #06b6d4); }
+        .stat-icon.purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-header .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-header .close-btn:hover {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--dark);
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--danger);
+            margin-left: 0.25rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+            top: 2px;
+        }
+
+        .tab:hover {
+            color: var(--dark);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* PROYECTO CARD (vista resumen) */
+        .proyecto-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .proyecto-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+        }
+
+        /* DEMO WATERMARK */
+        .demo-watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+            font-weight: 600;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-icon">
+                        <i class="bi bi-buildings-fill"></i>
+                    </div>
+                    <div class="sidebar-brand-text">
+                        <h1>SAOP Pro</h1>
+                        <p>v2.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Principal</div>
+                    <a href="#" class="nav-item active" onclick="showView('dashboard')">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-bell"></i>
+                        <span>Notificaciones</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Proyectos</div>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-buildings"></i>
+                        <span>Mis Proyectos</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Avances</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-currency-dollar"></i>
+                        <span>Presupuestos</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Finanzas</div>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Cuentas por Pagar</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-cash-stack"></i>
+                        <span>Cuentas por Cobrar</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-receipt"></i>
+                        <span>Relaciones de Gastos</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Operaciones</div>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-cart3"></i>
+                        <span>Órdenes de Compra</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-people"></i>
+                        <span>Subcontratos</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-hammer"></i>
+                        <span>Mano de Obra</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Catálogos</div>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Insumos</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-building"></i>
+                        <span>Clientes</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-truck"></i>
+                        <span>Proveedores</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Sistema</div>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-person-badge"></i>
+                        <span>Empleados</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-shield-lock"></i>
+                        <span>Permisos</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="bi bi-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h2>Dashboard</h2>
+                        <p>Bienvenido de nuevo, aquí está tu resumen</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="btn-icon">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        <button class="btn-icon">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="user-menu">
+                            <div class="user-avatar">CE</div>
+                            <div class="user-info">
+                                <div class="user-name">Constructora Ejemplo</div>
+                                <div class="user-role">Administrador</div>
+                            </div>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT AREA -->
+            <div class="content-area">
+                <!-- STATS GRID -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-buildings"></i>
+                            </div>
+                            <span class="stat-change">+3 este mes</span>
+                        </div>
+                        <h3 class="stat-title">Proyectos Activos</h3>
+                        <p class="stat-value">18</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon green">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <span class="stat-change">+18.2%</span>
+                        </div>
+                        <h3 class="stat-title">Facturación Mensual</h3>
+                        <p class="stat-value">$2.8M</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-percent"></i>
+                            </div>
+                            <span class="stat-change">+2.1%</span>
+                        </div>
+                        <h3 class="stat-title">Margen Promedio</h3>
+                        <p class="stat-value">23.4%</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon purple">
+                                <i class="bi bi-cash-coin"></i>
+                            </div>
+                            <span class="stat-change">-12.5%</span>
+                        </div>
+                        <h3 class="stat-title">Por Cobrar</h3>
+                        <p class="stat-value">$890K</p>
+                    </div>
+                </div>
+
+                <!-- ACTIONS -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Proyectos Recientes</h3>
+                        <p style="color: var(--gray); font-size: 0.875rem;">Gestiona y da seguimiento a tus proyectos</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modalProyecto')">
+                        <i class="bi bi-plus-lg"></i>
+                        Nuevo Proyecto
+                    </button>
+                </div>
+
+                <!-- PROYECTOS LIST (ejemplo) -->
+                <div class="proyecto-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.25rem;">Edificio Corporativo Zona Norte</h4>
+                            <p style="color: var(--gray); font-size: 0.875rem;">Grupo Inmobiliario del Bajío</p>
+                        </div>
+                        <span style="padding: 0.5rem 1rem; background: #dcfce7; color: #16a34a; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">72% Completado</span>
+                    </div>
+                </div>
+
+                <div class="proyecto-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.25rem;">Residencial Los Álamos</h4>
+                            <p style="color: var(--gray); font-size: 0.875rem;">Desarrolladora Familiar SA</p>
+                        </div>
+                        <span style="padding: 0.5rem 1rem; background: #dbeafe; color: #0284c7; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">45% Completado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NUEVO PROYECTO -->
+    <div class="modal-overlay" id="modalProyecto">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>
+                    <i class="bi bi-building-add"></i>
+                    Nuevo Proyecto
+                </h3>
+                <button class="close-btn" onclick="closeModal('modalProyecto')">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- TABS -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('tab1')">Información General</button>
+                    <button class="tab" onclick="showTab('tab2')">Detalles Financieros</button>
+                    <button class="tab" onclick="showTab('tab3')">Configuración</button>
+                </div>
+
+                <!-- TAB 1: INFORMACIÓN GENERAL -->
+                <div class="tab-content active" id="tab1">
+                    <form class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label required">Nombre del Proyecto</label>
+                            <input type="text" class="form-input" placeholder="Ej: Residencial Las Palmas Fase II" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Cliente</label>
+                            <select class="form-select">
+                                <option>Seleccionar cliente...</option>
+                                <option>Grupo Inmobiliario del Bajío</option>
+                                <option>Desarrolladora Familiar SA</option>
+                                <option>TechCorp México</option>
+                                <option>Manufacturas Globales</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Tipo de Proyecto</label>
+                            <select class="form-select">
+                                <option>Seleccionar tipo...</option>
+                                <option>Residencial</option>
+                                <option>Comercial</option>
+                                <option>Industrial</option>
+                                <option>Infraestructura</option>
+                                <option>Remodelación</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Fecha de Inicio</label>
+                            <input type="date" class="form-input" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Fecha Estimada de Término</label>
+                            <input type="date" class="form-input" />
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Domicilio de la Obra</label>
+                            <textarea class="form-textarea" placeholder="Calle, número, colonia, ciudad..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Encargado</label>
+                            <select class="form-select">
+                                <option>Seleccionar encargado...</option>
+                                <option>Ing. Juan Pérez</option>
+                                <option>Arq. María González</option>
+                                <option>Ing. Carlos Ramírez</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Suplente</label>
+                            <select class="form-select">
+                                <option>Seleccionar suplente...</option>
+                                <option>Ing. Juan Pérez</option>
+                                <option>Arq. María González</option>
+                                <option>Ing. Carlos Ramírez</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: DETALLES FINANCIEROS -->
+                <div class="tab-content" id="tab2">
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Presupuesto Total</label>
+                            <input type="number" class="form-input" placeholder="0.00" step="0.01" />
+                            <span class="form-hint">Monto total estimado del proyecto</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Porcentaje de Ganancia Esperado</label>
+                            <input type="number" class="form-input" placeholder="0.00" step="0.01" min="0" max="100" />
+                            <span class="form-hint">%</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Porcentaje para Herramienta</label>
+                            <input type="number" class="form-input" placeholder="5.00" step="0.01" value="5.00" />
+                            <span class="form-hint">% del presupuesto</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Anticipo Recibido</label>
+                            <input type="number" class="form-input" placeholder="0.00" step="0.01" />
+                            <span class="form-hint">Monto del anticipo si aplica</span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Alertas de Gasto</label>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Alerta 1 (%)</label>
+                                    <input type="number" class="form-input" placeholder="70" value="70" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Alerta 2 (%)</label>
+                                    <input type="number" class="form-input" placeholder="85" value="85" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Alerta 3 (%)</label>
+                                    <input type="number" class="form-input" placeholder="95" value="95" />
+                                </div>
+                            </div>
+                            <span class="form-hint">Se enviarán notificaciones al alcanzar estos porcentajes de gasto</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: CONFIGURACIÓN -->
+                <div class="tab-content" id="tab3">
+                    <form class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Estado del Proyecto</label>
+                            <select class="form-select">
+                                <option selected>Activo</option>
+                                <option>En Pausa</option>
+                                <option>Cancelado</option>
+                                <option>Finalizado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                                <input type="checkbox" id="proyectoOculto" style="width: 20px; height: 20px; cursor: pointer;" />
+                                <label for="proyectoOculto" style="cursor: pointer; font-weight: 500;">
+                                    Ocultar proyecto del dashboard general
+                                </label>
+                            </div>
+                            <span class="form-hint">El proyecto seguirá activo pero no se mostrará en resúmenes</span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Notas Adicionales</label>
+                            <textarea class="form-textarea" placeholder="Información adicional sobre el proyecto..."></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalProyecto')">
+                    Cancelar
+                </button>
+                <button class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i>
+                    Crear Proyecto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO WATERMARK -->
+    <div class="demo-watermark">
+        <i class="bi bi-eye"></i>
+        DEMO - Versión de Presentación
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Tab functions
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // ESC key to close modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAOP Pro - Dashboard Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #0891b2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .brand-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .brand-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .brand-text p {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: #475569;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary) 0%, #06b6d4 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .stat-icon.orange {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .stat-icon.green {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        }
+        
+        .stat-icon.blue {
+            background: linear-gradient(135deg, var(--secondary) 0%, #06b6d4 100%);
+        }
+        
+        .stat-icon.purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+        
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+        
+        /* Proyecto Card */
+        .proyecto-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .proyecto-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+        }
+        
+        .proyecto-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .proyecto-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+        
+        .proyecto-cliente {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        .badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .badge-info {
+            background: #dbeafe;
+            color: #0284c7;
+        }
+        
+        .badge-danger {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        /* Progress */
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+        
+        .progress-info strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Financials */
+        .proyecto-financials {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .financial-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .financial-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .financial-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .financial-value.success {
+            color: var(--success);
+        }
+        
+        /* Alertas */
+        .alerta-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.875rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            transition: background 0.2s;
+        }
+        
+        .alerta-item:hover {
+            background: #f8fafc;
+        }
+        
+        .alerta-icon {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .alerta-warning .alerta-icon {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .alerta-info .alerta-icon {
+            background: #dbeafe;
+            color: #0284c7;
+        }
+        
+        .alerta-success .alerta-icon {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .alerta-content p {
+            font-size: 0.875rem;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+            line-height: 1.5;
+        }
+        
+        .alerta-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        
+        /* Quick Actions */
+        .quick-actions h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .action-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+            width: 100%;
+            margin-bottom: 0.75rem;
+        }
+        
+        .action-btn i {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        
+        .action-btn:hover {
+            background: #fef3c7;
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        /* Demo Watermark */
+        .demo-watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+            font-weight: 600;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-buildings-fill"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>SAOP Pro</h1>
+                    <p>Sistema Administrador de Obras y Proyectos</p>
+                </div>
+            </div>
+            <div class="user-menu">
+                <span class="user-name">Constructora Ejemplo S.A.</span>
+                <div class="user-avatar">CE</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-buildings"></i>
+                    </div>
+                    <span class="stat-change">+3 este mes</span>
+                </div>
+                <h3 class="stat-title">Proyectos Activos</h3>
+                <p class="stat-value">18</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon green">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <span class="stat-change">+18.2%</span>
+                </div>
+                <h3 class="stat-title">Facturación Mensual</h3>
+                <p class="stat-value">$2.8M</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-percent"></i>
+                    </div>
+                    <span class="stat-change">+2.1%</span>
+                </div>
+                <h3 class="stat-title">Margen Promedio</h3>
+                <p class="stat-value">23.4%</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-cash-coin"></i>
+                    </div>
+                    <span class="stat-change">-12.5%</span>
+                </div>
+                <h3 class="stat-title">Por Cobrar</h3>
+                <p class="stat-value">$890K</p>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Proyectos Section -->
+            <section>
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Proyectos en Curso</h2>
+                        <button class="btn-primary">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo Proyecto
+                        </button>
+                    </div>
+
+                    <div class="proyectos-list">
+                        <div class="proyecto-card">
+                            <div class="proyecto-header">
+                                <div>
+                                    <h3 class="proyecto-title">Edificio Corporativo Zona Norte</h3>
+                                    <p class="proyecto-cliente">Grupo Inmobiliario del Bajío</p>
+                                </div>
+                                <span class="badge badge-success">En tiempo</span>
+                            </div>
+                            <div class="progress-info">
+                                <span>Avance</span>
+                                <strong>72%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%"></div>
+                            </div>
+                            <div class="proyecto-financials">
+                                <div class="financial-item">
+                                    <span class="financial-label">Presupuesto</span>
+                                    <span class="financial-value">$45,200,000</span>
+                                </div>
+                                <div class="financial-item">
+                                    <span class="financial-label">Ganancia Est.</span>
+                                    <span class="financial-value success">$10,368,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proyecto-card">
+                            <div class="proyecto-header">
+                                <div>
+                                    <h3 class="proyecto-title">Residencial Los Álamos</h3>
+                                    <p class="proyecto-cliente">Desarrolladora Familiar SA</p>
+                                </div>
+                                <span class="badge badge-success">En tiempo</span>
+                            </div>
+                            <div class="progress-info">
+                                <span>Avance</span>
+                                <strong>45%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <div class="proyecto-financials">
+                                <div class="financial-item">
+                                    <span class="financial-label">Presupuesto</span>
+                                    <span class="financial-value">$18,900,000</span>
+                                </div>
+                                <div class="financial-item">
+                                    <span class="financial-label">Ganancia Est.</span>
+                                    <span class="financial-value success">$4,347,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proyecto-card">
+                            <div class="proyecto-header">
+                                <div>
+                                    <h3 class="proyecto-title">Remodelación Oficinas Centro</h3>
+                                    <p class="proyecto-cliente">TechCorp México</p>
+                                </div>
+                                <span class="badge badge-info">Por finalizar</span>
+                            </div>
+                            <div class="progress-info">
+                                <span>Avance</span>
+                                <strong>88%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                            <div class="proyecto-financials">
+                                <div class="financial-item">
+                                    <span class="financial-label">Presupuesto</span>
+                                    <span class="financial-value">$3,400,000</span>
+                                </div>
+                                <div class="financial-item">
+                                    <span class="financial-label">Ganancia Est.</span>
+                                    <span class="financial-value success">$782,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proyecto-card">
+                            <div class="proyecto-header">
+                                <div>
+                                    <h3 class="proyecto-title">Nave Industrial Querétaro</h3>
+                                    <p class="proyecto-cliente">Manufacturas Globales</p>
+                                </div>
+                                <span class="badge badge-danger">Atrasado</span>
+                            </div>
+                            <div class="progress-info">
+                                <span>Avance</span>
+                                <strong>28%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 28%"></div>
+                            </div>
+                            <div class="proyecto-financials">
+                                <div class="financial-item">
+                                    <span class="financial-label">Presupuesto</span>
+                                    <span class="financial-value">$32,600,000</span>
+                                </div>
+                                <div class="financial-item">
+                                    <span class="financial-label">Ganancia Est.</span>
+                                    <span class="financial-value success">$7,498,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside>
+                <!-- Notificaciones -->
+                <div class="section-card" style="margin-bottom: 1.5rem;">
+                    <div class="section-header">
+                        <h2>Notificaciones</h2>
+                        <span class="badge badge-info">4</span>
+                    </div>
+
+                    <div class="alertas-list">
+                        <div class="alerta-item alerta-warning">
+                            <div class="alerta-icon">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                            <div class="alerta-content">
+                                <p>Orden de compra #OC-2024-156 pendiente de aprobación</p>
+                                <span class="alerta-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+
+                        <div class="alerta-item alerta-info">
+                            <div class="alerta-icon">
+                                <i class="bi bi-info-circle-fill"></i>
+                            </div>
+                            <div class="alerta-content">
+                                <p>Nueva estimación generada - Proyecto Edificio Norte</p>
+                                <span class="alerta-time">Hace 5 horas</span>
+                            </div>
+                        </div>
+
+                        <div class="alerta-item alerta-success">
+                            <div class="alerta-icon">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            <div class="alerta-content">
+                                <p>Pago recibido $450,000 - Cliente Grupo Inmobiliario</p>
+                                <span class="alerta-time">Hace 1 día</span>
+                            </div>
+                        </div>
+
+                        <div class="alerta-item alerta-warning">
+                            <div class="alerta-icon">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                            <div class="alerta-content">
+                                <p>Retraso en entrega de materiales - Nave Industrial</p>
+                                <span class="alerta-time">Hace 3 horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas -->
+                <div class="section-card quick-actions">
+                    <h2>Acciones Rápidas</h2>
+                    <button class="action-btn">
+                        <i class="bi bi-file-earmark-plus"></i>
+                        <span>Generar Estimación</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="bi bi-cart-plus"></i>
+                        <span>Nueva Orden Compra</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <span>Reporte Financiero</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="bi bi-people"></i>
+                        <span>Gestionar Subcontratos</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Demo Watermark -->
+    <div class="demo-watermark">
+        <i class="bi bi-eye"></i> DEMO - Versión de Presentación
+    </div>
+</body>
+</html>
